@@ -5,18 +5,18 @@ import math
 from pygame import mixer
 
 pygame.init()
-screen_width,screen_height = 600,600
+screen_width,screen_height = 800,500
 screen = pygame.display.set_mode((screen_width,screen_height))
 
-background =pygame.image.load("background.png")
+background =pygame.image.load("pygame/spaceinvader/background.png")
 
-mixer.music.load("background.wav")
+mixer.music.load("pygame/spaceinvader/background.wav")
 mixer.music.play(-1)
 
 pygame.display.set_caption("Space invader")
-pygame.display.set_icon(pygame.image.load("ufo.png"))
+pygame.display.set_icon(pygame.image.load("pygame/spaceinvader/ufo.png"))
 
-playerImg = pygame.image.load("player.png")
+playerImg = pygame.image.load("pygame/spaceinvader/player.png")
 playerX = 400
 playerY = 420
 playerX_change = 0
@@ -26,13 +26,13 @@ enemyX,enemyY,enemyX_change,enemyY_change = [],[],[],[]
 num_of_enemies = 6
 
 for i in range(num_of_enemies):
-    enemyImg.append(pygame.image.load("enemy.png"))
+    enemyImg.append(pygame.image.load("pygame/spaceinvader/enemy.png"))
     enemyX.append(random.randint(0,700))
-    enemyY.append(random.randint(40,500))
+    enemyY.append(random.randint(40,150))
     enemyX_change.append(4)
     enemyY_change.append(40)
 
-bulletImg = pygame.image.load("bullet.png")
+bulletImg = pygame.image.load("pygame/spaceinvader/bullet.png")
 bulletX = 0
 bulletY = 380
 bullet_XChange = 0
@@ -83,7 +83,7 @@ while running:
                 playerX_change = 5
             if event.key == pygame.K_SPACE:
                 if bullet_state == "ready":
-                   bulletSound = mixer.Sound("laser.wav")
+                   bulletSound = mixer.Sound("pygame/spaceinvader/laser.wav")
                    bulletSound.play()
                    bulletX = playerX
                    fire_bullet(bulletX,bulletY) 
@@ -91,7 +91,7 @@ while running:
             if event.key in (pygame.K_LEFT,pygame.K_a) or event.key in (pygame.K_RIGHT,pygame.K_d):
                 playerX_change = 0 
 
-    playerX = playerX_change
+    playerX += playerX_change
     if playerX <= 0:
         playerX=0
     elif playerX >= 736:
@@ -104,17 +104,17 @@ while running:
             game_over_text()
             break
 
-        enemyX[i] += enemyX_change  
+        enemyX[i] += enemyX_change[i]  
         if enemyX[i] <= 0:
             enemyX_change[i] = 4
-            enemyY += enemyY_change[i]
+            enemyY[i] += enemyY_change[i]
         elif enemyX[i] >= 736:
             enemyX_change[i] = -4
             enemyY[i] += enemyY_change[i]
 
         collison = isCollsion(enemyX[i],enemyY[i],bulletX,bulletY)
         if collison:
-            explosionSound = mixer.Sound("explosion.wav")
+            explosionSound = mixer.Sound("pygame/spaceinvader/explosion.wav")
             explosionSound.play()
             bulletY = 380
             bullet_state = "ready"
@@ -135,5 +135,4 @@ while running:
     player(playerX,playerY)
     show_score(textX,textY)
     pygame.display.update()
-
 
