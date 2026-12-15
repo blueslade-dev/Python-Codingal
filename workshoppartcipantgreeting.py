@@ -1,4 +1,5 @@
 from tkinter import *
+from datetime import date
 
 root = Tk()
 
@@ -15,6 +16,7 @@ def display():
     msg='Thanks for the enrollment!'
     text_box.insert(END,greet)
     text_box.insert(END,msg)
+    text_box.insert(END,f"\nToday's date: {date.today()}")
 
 text_box = Text(height=6)
 
